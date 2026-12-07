@@ -35,7 +35,7 @@ The public section also provides a project-specific AI disclosure and optional p
 
 **The Ren Rhapsody** is a concept for a 1-4 player Musical Adventure/Parkour map in Fortnite Creative. Players spawn in a monochrome world and must progress through zones representing different eras of Ren's music. As they collect "Beat Fragments," the music dynamically unlocks, changing the environment and triggering beat-synced platforming challenges.
 
-The [island journey map](https://ibloud.github.io/ren-rhapsody/journey.html) connects the original five zones to the ecosystem’s existing browser destinations and to the owner-directed musical timeline toward Wembley. Ren’s experience is separate from Violet’s; Lunatic Lullaby, Caskets and Tarantula are listening/learning windows, not a shared Inpatient story. The map is interpretive, not a verified production chronology. First Movement remains the root playable entry. Exact Johnson AI Tutor URL remains pending.
+The [island journey map](https://ibloud.github.io/ren-rhapsody/journey.html) connects the original five zones to the ecosystem’s existing browser destinations and to the owner-directed musical timeline toward Wembley. Ren’s experience is separate from Violet’s; Lunatic Lullaby, Caskets and Tarantula are listening/learning windows, not a shared Inpatient story. The map is interpretive, not a verified production chronology. First Movement remains the root playable entry. [Johnson](https://ibloud.github.io/tarantula-clone-hero/tutor.html) is the existing scripted tutor, linked alongside the [playable music/code exercise](https://ibloud.github.io/ren-tap-tap-revenge/lesson.html).
 
 ### The Zones:
 1. **Busker’s Alley:** Gritty origins, acoustic loops, and the "Microphone Item."
