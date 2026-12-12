@@ -2,12 +2,7 @@
 
 ## Repository instructions and contribution entry
 
-Start with [AGENTS.md](AGENTS.md), explicitly read the
-[shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/docs/agent-design-continuity/docs/ECOSYSTEM_INSTRUCTIONS.md), then follow the local sources and existing
-issues/PRs identified there. The shared update is under review in portfolio PR #59;
-a link does not load instructions automatically. Project-specific canon, privacy,
-security, licensing and release gates remain in this repository.
-
+Start with [AGENTS.md](AGENTS.md), explicitly read the [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_INSTRUCTIONS.md), then follow local sources and existing issues/PRs. A link does not load instructions automatically. Local canon, privacy, security, licensing and release gates remain authoritative.
 
 ## Loptr Lab mission and participation
 
@@ -43,6 +38,8 @@ The public section also provides a project-specific AI disclosure and optional p
 ## 🗺️ Project Overview
 
 **The Ren Rhapsody** is a concept for a 1-4 player Musical Adventure/Parkour map in Fortnite Creative. Players spawn in a monochrome world and must progress through zones representing different eras of Ren's music. As they collect "Beat Fragments," the music dynamically unlocks, changing the environment and triggering beat-synced platforming challenges.
+
+The [island journey map](https://ibloud.github.io/ren-rhapsody/journey.html) connects the original five zones to the ecosystem’s existing browser destinations and to the owner-directed musical timeline toward Wembley. Ren’s experience is separate from Violet’s; Lunatic Lullaby, Caskets and Tarantula are listening/learning windows, not a shared Inpatient story. The map is interpretive, not a verified production chronology. The Asylum album is dated July 22, 2026 by the artist’s [Bandcamp release](https://renmakesmusic.bandcamp.com/album/asylum). The existing Slaughter House and first Sick Boi videos predate Asylum; their place later in the thematic route is retrospective, not a claim about when the artists produced them. First Movement remains the root playable entry. [Johnson](https://ibloud.github.io/tarantula-clone-hero/tutor.html) is the existing scripted tutor, linked alongside the [playable music/code exercise](https://ibloud.github.io/ren-tap-tap-revenge/lesson.html).
 
 ### The Zones:
 1. **Busker’s Alley:** Gritty origins, acoustic loops, and the "Microphone Item."
