@@ -21,17 +21,21 @@ This repository contains the interactive GitHub Pages blueprint and a short, ori
 
 ---
 
-## Halloween 2026: First Movement
+## First Movement development record — 3 November 2026
 
-**October 31 remains our internal target for a tested public prototype and community playtest.** A short browser slice now implements one original scene, a beat-powered jump, synthesized placeholder audio, and an ending. Independent playtests, iPad/browser-route checks, accessibility review, and release evidence remain outstanding. The prototype is not a published Fortnite island.
+The one-scene browser prototype and October 31 recovery fixes are merged in [PR #13](https://github.com/ibloud/ren-rhapsody/pull/13). GitHub records a successful Pages deployment of main `0235ba0094347f03594b9b8c4f0d3f984f59561b`; the current public artifact and target-device route were not independently inspected in this review.
 
-The browser preview is the default path. A one-zone UEFN prototype is conditional on confirmed development access and a working build by October 17. Full Fortnite publication, the five-zone production build and Xbox adaptation follow later evidence and approval gates.
+Use the existing [First Movement status section](https://ibloud.github.io/ren-rhapsody/#play-submission) as the current public status record. It separates merged source, automated browser evidence, open independent/device acceptance, and optional Quiet Beat review work at `review/quiet-beat` (`e471e6db31115020660a885aefab70c32bed1347`). Quiet Beat is not merged or verified live.
 
-See [scope, dated checkpoints, responsibilities and release acceptance](docs/HALLOWEEN-2026-FIRST-MOVEMENT.md). A failed playable gate means a clearly labeled development showcase on October 31, with the missed target recorded.
+**Historical Halloween checkpoint:** October 31, 2026 remains the original tested-preview/community-playtest target. Its independent completion, physical iPad Safari/VoiceOver, and public-route gates were unmet in the [dated verification record](docs/FIRST-MOVEMENT-VERIFICATION-2026-10-31.md). The development-showcase fallback preserves that missed acceptance target; this is not a published Fortnite island. [Original scope and checkpoints](docs/HALLOWEEN-2026-FIRST-MOVEMENT.md).
+
+The public section also provides a project-specific AI disclosure and optional portfolio exercise. No artist delivery, receipt, response, invitation, or commission is established by the inspected Rhapsody sources.
 
 ## 🗺️ Project Overview
 
 **The Ren Rhapsody** is a concept for a 1-4 player Musical Adventure/Parkour map in Fortnite Creative. Players spawn in a monochrome world and must progress through zones representing different eras of Ren's music. As they collect "Beat Fragments," the music dynamically unlocks, changing the environment and triggering beat-synced platforming challenges.
+
+The [island journey map](https://ibloud.github.io/ren-rhapsody/journey.html) connects the original five zones to the ecosystem’s existing browser destinations and to the owner-directed musical timeline toward Wembley. Ren’s experience is separate from Violet’s; Lunatic Lullaby, Caskets and Tarantula are listening/learning windows, not a shared Inpatient story. The map is interpretive, not a verified production chronology. The Asylum album is dated July 22, 2026 by the artist’s [Bandcamp release](https://renmakesmusic.bandcamp.com/album/asylum). The existing Slaughter House and first Sick Boi videos predate Asylum; their place later in the thematic route is retrospective, not a claim about when the artists produced them. First Movement remains the root playable entry. [Johnson](https://ibloud.github.io/tarantula-clone-hero/tutor.html) is the existing scripted tutor, linked alongside the [playable music/code exercise](https://ibloud.github.io/ren-tap-tap-revenge/lesson.html).
 
 ### The Zones:
 1. **Busker’s Alley:** Gritty origins, acoustic loops, and the "Microphone Item."
