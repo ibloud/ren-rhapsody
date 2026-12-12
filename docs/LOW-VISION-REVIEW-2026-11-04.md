@@ -76,3 +76,7 @@ Paired landing verification passes 64 width/text/spacing/disclosure states at 32
 Captures use matching viewport and initial state, showing verified review-source versions rather than freshly fetched production responses. The combined staging preview records both exact commits in its manifest. Canonical cross-site links are mapped to preview paths only in assembled artifacts; CSS/game/assets are checked against source independently. No main push, merge, production deployment, report submission or outreach occurs.
 
 Paired landing measurements: 64 combinations, 7,504 visible text observations, minimum contrast 8.28:1. The audit also asserts body leading ≥1.5 and paragraph gaps ≥2em, including user overrides. A further 63 default/hover/focus action/link observations measured 8.28:1–17.91:1; visited rules were inspected separately. All 32 assembled landing path/fragment checks passed; external destination availability is a separate, unverified matter.
+
+## 12 December 2026 reconciliation
+
+The root page now follows the current main redirect into First Movement. Earlier homepage captures document the prior proposal. The play page keeps the island journey and Quiet Beat route, text-size control, optional pointer and timing assists, pause and restart. Local Chromium 156 passed the keyboard, pointer, touch-emulation and silent-audio runs and 96 readability combinations. Physical device, assistive technology and independent playtesting remain open.

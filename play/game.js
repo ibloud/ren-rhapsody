@@ -26,7 +26,6 @@
   let player, found, checkpoint=50, checkpointY=416, beatPhase=0, lastBeat=-1, best=0;
   try{ best=Number(localStorage.getItem('ren-first-movement-best')||0); }catch(_){}
   ui.best.textContent=best?String(best).padStart(2,'0'):'—';
-
   function resize(){
     const r=canvas.getBoundingClientRect(); if(!r.width||!r.height)return;
     dpr=Math.min(window.devicePixelRatio||1,2);scale=r.height/506;width=r.width/scale;height=r.height/scale;
@@ -176,7 +175,8 @@
     camera=Math.max(0,Math.min(WORLD-width/Math.min(1.2,width/900),player.x-width*.38));
     for(const p of particles){p.x+=p.vx*dt;p.y+=p.vy*dt;p.vy+=280*dt;p.life-=dt;}particles=particles.filter(p=>p.life>0);
   }
-  function finish(){if(won)return;won=true;running=false;paused=false;clearControls();ui.pause.disabled=true;clearInterval(beatTimer);ui.endOverlay.classList.remove('hidden');ui.endTitle.textContent=found.size===5?'The light travels.':'You found your way through.';ui.endCopy.textContent=found.size===5?'Five lights returned to the skyline. The next chapter starts with you.':'The last stage is yours. Every fragment tells a different story.';ui.endGlyph.textContent=found.size===5?'✦':'◌';ui.endEyebrow.textContent=found.size===5?'THE CITY REMEMBERS':'THE NIGHT OPENS';ui.endFragments.textContent=`${found.size} / ${fragments.length}`;ui.endBeats.textContent=timingAssistUsed?'assist':String(scoreBeats);if(timingAssistUsed)ui.endCopy.textContent+=' Timing assist used; this run does not update the best-run record.';ui.endTime.textContent=formatTime((performance.now()-gameStart)/1000);ui.status.textContent='Run complete.';ui.restart.focus({preventScroll:true});if(!timingAssistUsed&&(!best||scoreBeats>best)){best=scoreBeats;try{localStorage.setItem('ren-first-movement-best',String(best));}catch(_){}ui.best.textContent=String(best).padStart(2,'0');}}
+  function saveJourneyRecord(){try{sessionStorage.setItem('ren-journey-v1',JSON.stringify({version:1,fragments:found.size,total:fragments.length,source:'first-movement',savedAt:Date.now()}));}catch(_){} }
+  function finish(){if(won)return;won=true;running=false;paused=false;saveJourneyRecord();clearControls();ui.pause.disabled=true;clearInterval(beatTimer);ui.endOverlay.classList.remove('hidden');ui.endTitle.textContent=found.size===5?'The light travels.':'You found your way through.';ui.endCopy.textContent=found.size===5?'Five lights returned to the skyline. The next chapter starts with you.':'The last stage is yours. Every fragment tells a different story.';ui.endGlyph.textContent=found.size===5?'✦':'◌';ui.endEyebrow.textContent=found.size===5?'THE CITY REMEMBERS':'THE NIGHT OPENS';ui.endFragments.textContent=`${found.size} / ${fragments.length}`;ui.endBeats.textContent=timingAssistUsed?'assist':String(scoreBeats);if(timingAssistUsed)ui.endCopy.textContent+=' Timing assist used; this run does not update the best-run record.';ui.endTime.textContent=formatTime((performance.now()-gameStart)/1000);ui.status.textContent='Run complete.';ui.restart.focus({preventScroll:true});if(!timingAssistUsed&&(!best||scoreBeats>best)){best=scoreBeats;try{localStorage.setItem('ren-first-movement-best',String(best));}catch(_){}ui.best.textContent=String(best).padStart(2,'0');}}
   function formatTime(s){return `${Math.floor(s/60)}:${String(Math.floor(s%60)).padStart(2,'0')}`;}
   function draw(elapsed){
     const w=width,h=height;ctx.setTransform(dpr,0,0,dpr,0,0);

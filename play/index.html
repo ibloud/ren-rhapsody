@@ -11,7 +11,7 @@
 <body>
   <main class="shell">
     <header class="topbar">
-      <a class="wordmark" href="../" aria-label="Ren Rhapsody home"><span class="mark">R</span><span>REN RHAPSODY <i>/ FIRST MOVEMENT</i></span></a>
+      <a class="wordmark" href="../journey.html" aria-label="Ren Rhapsody home"><span class="mark">R</span><span>REN RHAPSODY <i>/ FIRST MOVEMENT</i></span></a>
 
     </header>
 
@@ -47,8 +47,9 @@
             <div id="endGlyph" class="end-glyph">✦</div><p id="endEyebrow" class="eyebrow">THE CITY REMEMBERS</p><h2 id="endTitle">The light travels.</h2>
             <p id="endCopy" class="intro-copy">You found your way through the silence.</p>
             <div class="run-stats"><div><span class="eyebrow">FRAGMENTS</span><strong id="endFragments">0 / 5</strong></div><div><span class="eyebrow">ON-BEAT JUMPS</span><strong id="endBeats">0</strong></div><div><span class="eyebrow">TIME</span><strong id="endTime">0:00</strong></div></div>
+            <a id="quietBeatLink" class="primary-button" href="../quiet-beat/">Enter Quiet Beat</a>
             <button id="restartButton" class="primary-button" type="button">Replay <span>↻</span></button>
-            <a class="home-link" href="https://github.com/ibloud/ren-rhapsody/issues/new?title=First+Movement+playtest+finding&amp;body=Build+%2F+URL%3A%0ABrowser+%2F+OS%3A%0AInput+method+%28ordinary+pointer%2Fkeyboard%2C+MouthPad%2C+VOX%2C+VoiceOver%29%3A%0ASteps%3A%0AExpected%3A%0AActual%3A%0A">Report a finding</a><p class="feedback-copy">Include build/URL, browser, input method, steps, expected and actual behavior. GitHub reports are public.</p><a class="home-link" href="../">Back to the project blueprint</a>
+            <a class="home-link" href="https://github.com/ibloud/ren-rhapsody/issues/new?title=First+Movement+playtest+finding&amp;body=Build+%2F+URL%3A%0ABrowser+%2F+OS%3A%0AInput+method+%28ordinary+pointer%2Fkeyboard%2C+MouthPad%2C+VOX%2C+VoiceOver%29%3A%0ASteps%3A%0AExpected%3A%0AActual%3A%0A">Report a finding</a><p class="feedback-copy">Include build/URL, browser, input method, steps, expected and actual behavior. GitHub reports are public.</p><a class="home-link" href="../journey.html">Back to the project blueprint</a>
           </div>
         </div>
         <div id="touchControls" class="touch-controls" aria-label="Touch game controls">
@@ -56,10 +57,10 @@
           <button class="jump-control" data-control="jump" aria-label="Jump on the beat"><span>JUMP</span><i>⤒</i></button>
         </div>
       </div>
-      <div class="top-actions"><button id="optionsButton" aria-haspopup="dialog" aria-controls="inputOptions" class="icon-button" type="button">Input options</button><button id="restartRun" class="icon-button" type="button">Restart run</button><button id="pauseButton" class="icon-button" type="button" aria-pressed="false" disabled>PAUSE</button><button id="soundToggle" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span id="soundLabel">SOUND ON</span></button></div>
-      <nav class="game-help" aria-label="Game recovery"><a href="https://github.com/ibloud/ren-rhapsody/issues/new?title=First+Movement+playtest+finding&amp;body=Build+%2F+URL%3A%0ABrowser+%2F+OS%3A%0AInput+method+%28ordinary+pointer%2Fkeyboard%2C+MouthPad%2C+VOX%2C+VoiceOver%29%3A%0ASteps%3A%0AExpected%3A%0AActual%3A%0A">Report a finding</a><a href="../#hands-free-2027">Test record and device limits</a></nav><footer class="game-footer"><div class="footer-left"><span class="pulse-led"></span><span id="statusText" role="status" aria-live="polite">A tiny game about timing, momentum, and making a way forward.</span></div><span class="footer-right">BEST RUN <b id="bestScore">—</b></span></footer>
+      <div class="top-actions"><button id="optionsButton" aria-haspopup="dialog" aria-controls="inputOptions" class="icon-button" type="button">Input options</button><button id="restartRun" class="icon-button" type="button">Restart run</button><button id="pauseButton" class="icon-button" type="button" aria-pressed="false" disabled>PAUSE</button><button id="fontToggle" class="icon-button" type="button" aria-pressed="false" aria-label="Use larger text" title="Use larger text" onclick="this.setAttribute('aria-pressed',String(document.body.classList.toggle('large-type')));this.setAttribute('aria-label',this.getAttribute('aria-pressed')==='true'?'Use standard text':'Use larger text');this.querySelector('#fontLabel').textContent=this.getAttribute('aria-pressed')==='true'?'STANDARD TYPE':'LARGE TYPE'"><span aria-hidden="true">A+</span> <span id="fontLabel">LARGE TYPE</span></button><button id="soundToggle" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span id="soundLabel">SOUND ON</span></button></div>
+      <nav class="game-help" aria-label="Game recovery"><a href="https://github.com/ibloud/ren-rhapsody/issues/new?title=First+Movement+playtest+finding&amp;body=Build+%2F+URL%3A%0ABrowser+%2F+OS%3A%0AInput+method+%28ordinary+pointer%2Fkeyboard%2C+MouthPad%2C+VOX%2C+VoiceOver%29%3A%0ASteps%3A%0AExpected%3A%0AActual%3A%0A">Report a finding</a><a href="#hands-free-2027">Test record and device limits</a></nav><footer class="game-footer"><div class="footer-left"><span class="pulse-led"></span><span id="statusText" role="status" aria-live="polite">A tiny game about timing, momentum, and making a way forward.</span></div><span class="footer-right">BEST RUN <b id="bestScore">—</b></span></footer>
     </section>
-    <details class="development-record"><summary>Prototype notes and test record</summary>
+    <details class="development-record" id="hands-free-2027"><summary>Prototype notes and test record</summary>
 <p><span class="build-tag"><span class="live-dot"></span> BROWSER PROTOTYPE · 01</span></p>
     <p class="showcase-note">Break This Build 2027: start, play, recover, finish. Ordinary-input checks are proxies; physical MouthPad, VOX, iPad Safari and VoiceOver acceptance remain blocked. The October 31 development showcase remains the historical checkpoint.</p>
             <div class="howto"><span><kbd>←</kbd><kbd>→</kbd><small>MOVE</small></span><span><kbd>SPACE</kbd><small>JUMP · HIT THE BEAT</small></span><span><b class="touch-icon">◉</b><small>TOUCH CONTROLS</small></span></div>
