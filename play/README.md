@@ -49,3 +49,31 @@ Serve the repository first as above. Set `FIRST_MOVEMENT_URL` for another review
 Goal: start, play, recover and finish. **Click-to-move** is optional and off by default: click a direction to latch it, again to stop, then click Jump independently. Pause, restart, leaving the page and switching modes clear movement. **Timing assist**, also off by default, grants the beat boost without rhythm timing. Assisted runs are labeled and do not update the best-run record. Neither option maps voice input.
 
 The ordinary Linux Chromium proxy reaches the five-fragment ending and tests missed-ledge recovery. Physical MouthPad, VOX, iPad Safari and VoiceOver remain blocked/unverified. See the existing [status and evidence tracks](../index.html#hands-free-2027) and [shared test packet](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/review/ren-development-record/docs/PRODUCTION_PLAYTEST.md). The existing browser regression now also covers the optional input path. Quiet Beat remains its own review branch, not part of this release candidate.
+
+## Optional asset resources — 31 October 2026
+
+The [existing training game-development track](https://github.com/Loptr-Lab/training/blob/main/docs/tracks/game-development.md#polyfork-asset-resources--reviewed-31-october-2026)
+records the reviewed shortlist and license/provenance exercise. The published track does not alter this prototype's no-external-assets runtime.
+
+For [existing storyboard/tool study #11](https://github.com/ibloud/ren-rhapsody/issues/11),
+the candidate props are:
+- [Meeting Chair](https://polyfork.dev/asset/meeting-chair-731ce0), ID `meeting-chair-731ce0`.
+- [Field Console](https://polyfork.dev/asset/field-console-a92adc), ID `field-console-a92adc`.
+- [Meeting Room Display](https://polyfork.dev/asset/meeting-room-display-fddfc3), ID `meeting-room-display-fddfc3`.
+
+The reviewed catalogue lists free low-poly editions. Recheck
+[licensing](https://polyfork.dev/licensing) and actual file access before use.
+No files were downloaded, imported or approved as final project art by adding
+these references. The proposed chair/rescuer composition remains separate from
+the implemented rooftop game, and its narrative placement needs Dominique's
+review. Preserve the existing three-shot scope, anonymous figure and original
+placeholder material; no artist likeness, recording or new story event is
+authorized here.
+
+For Halloween, complete the [existing release acceptance](../docs/HALLOWEEN-2026-FIRST-MOVEMENT.md)
+first: a complete run, blocker fixes, actual iPad/input observations, independent
+completion and an honest release record. Polyfork is optional later production
+learning; it is not a reason to convert the current slice to 3D or create another
+storyboard assignment.
+
+[Three proposed original blocking diagrams, editable source, text descriptions and current Polyfork licensing/access findings](../assets/storyboard-issue-11/README.md) continue existing issue #11. These are review artifacts, not imported vendor geometry, accepted canon or game integration.
