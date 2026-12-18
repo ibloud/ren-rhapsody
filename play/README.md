@@ -26,7 +26,7 @@ The jump gets a little extra lift on the beat. A forgiving mid-air jump and roof
 
 ## October 31 verification / showcase status
 
-Current summary: [First Movement development record](https://ibloud.github.io/ren-rhapsody/#play-submission), updated November 3. PR #13 is merged; optional Quiet Beat remains on `review/quiet-beat`, outside main and not verified live.
+Current summary: [First Movement development record](https://ibloud.github.io/ren-rhapsody/#play-submission), updated November 3. PR #13 is merged; the [standalone Quiet Beat interval](../quiet-beat/) is available separately. It is not a playable Mind’s Theater level.
 
 The existing one-scene prototype has automated keyboard/touch-emulation and native synthesized-signal checks. [Dated verification, reproducible steps and remaining acceptance gates](../docs/FIRST-MOVEMENT-VERIFICATION-2026-10-31.md) distinguish these from independent playtests and physical iPad Safari acceptance. The latter remain unmet; the prepared Halloween outcome is a clearly labeled development showcase, not an accepted public release or a new deadline.
 
@@ -48,7 +48,26 @@ Serve the repository first as above. Set `FIRST_MOVEMENT_URL` for another review
 
 Goal: start, play, recover and finish. **Click-to-move** is optional and off by default: click a direction to latch it, again to stop, then click Jump independently. Pause, restart, leaving the page and switching modes clear movement. **Timing assist**, also off by default, grants the beat boost without rhythm timing. Assisted runs are labeled and do not update the best-run record. Neither option maps voice input.
 
-The ordinary Linux Chromium proxy reaches the five-fragment ending and tests missed-ledge recovery. Physical MouthPad, VOX, iPad Safari and VoiceOver remain blocked/unverified. See the existing [status and evidence tracks](../index.html#hands-free-2027) and [shared test packet](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/review/ren-development-record/docs/PRODUCTION_PLAYTEST.md). The existing browser regression now also covers the optional input path. Quiet Beat remains its own review branch, not part of this release candidate.
+The ordinary Linux Chromium proxy reaches the five-fragment ending and tests missed-ledge recovery. Physical MouthPad, VOX, iPad Safari and VoiceOver remain blocked/unverified. See the existing [status and evidence tracks](../index.html#hands-free-2027) and [shared test packet](https://github.com/Loptr-Lab/duet-solo-hackathon/blob/review/ren-development-record/docs/PRODUCTION_PLAYTEST.md). The existing browser regression now also covers the optional input path. Quiet Beat is a separate optional browser experience, not a second playable zone.
+
+
+## Play-first onboarding review
+
+Choose the game, check **Input options** beside **Start**, then make a real move and jump. The first-success message is driven by movement/jump state, not by opening help. Input options use a native dialog; Escape closes it and returns focus. Opening it during play pauses the run and clears held input; Resume is explicit. Both assists remain off by default, and the established assisted-run scoring/best-record rules are retained.
+
+**Restart run** is available while stuck. **Replay** follows the ending. **Report a finding** is reachable during play and at completion; its public GitHub draft asks for build/URL, browser/OS, input method, steps, expected and actual behavior. Opening a draft does not submit it. Gameplay requires no sign-in, training or feedback.
+
+The established audio, art, AI disclosure and four MouthPad/VOX cases remain in the project record. Ordinary pointer/keyboard walkthroughs do not establish physical MouthPad, VOX, iPad Safari or VoiceOver acceptance.
+
+## Low-vision preview review
+
+The consolidated stylesheet uses a 20px readable baseline and opaque HUD panels outside the scene. See [requirements, official references, verification boundaries and multiplayer Duet consistency checklist](../docs/LOW-VISION-REVIEW-2026-11-04.md). Run the expanded maintainer audit with externally installed browser tools:
+
+```bash
+PLAYWRIGHT_MODULE=/path/to/playwright CHROMIUM_PATH=/path/to/chromium node play/tests/readability.cjs
+```
+
+This supplements the existing gameplay regression; it does not establish physical-device, screen-reader, full AAA or Material conformance.
 
 ## Optional asset resources — 31 October 2026
 
@@ -77,3 +96,12 @@ learning; it is not a reason to convert the current slice to 3D or create anothe
 storyboard assignment.
 
 [Three proposed original blocking diagrams, editable source, text descriptions and current Polyfork licensing/access findings](../assets/storyboard-issue-11/README.md) continue existing issue #11. These are review artifacts, not imported vendor geometry, accepted canon or game integration.
+
+
+## Break This Build 2027: First Movement tester handoff
+
+Use the exact reviewed build URL and commit. Give a first-time player one task without coaching: **Start a run, recover from a missed ledge, and reach the five-fragment ending.** If they get stuck, record where before offering help. Repeat separately with keyboard-only, touch, and optional click-to-move or timing assist. Confirm both assists start off, paused movement clears, and restart works. Record whether the player can identify the outcome without seeing the canvas.
+
+After the ending, offer [Quiet Beat](../quiet-beat/) as an optional, unscored interval. Check that it opens with or without a previous run, the beat can start and stop, and the Mind’s Theater link opens the design outline rather than suggesting another playable level. Keep [The Ledger’s five-player protocol](../docs/LEDGER-PLAYTEST-PROTOCOL.md) separate.
+
+Capture build/commit, device, OS, browser, input, steps, expected and actual behavior. Ask testers to run on physical iPad Safari with VoiceOver, larger text, and touch in portrait and landscape. Record accessible control names, focus, pause and recovery announcements as observed. Do not record personal or health details. No recruiting, public test date, or device acceptance is implied by this checklist.
