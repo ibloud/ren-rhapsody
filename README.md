@@ -1,5 +1,9 @@
 # 🎸 The Ren Rhapsody - A Fortnite Musical Journey
 
+## Repository instructions and contribution entry
+
+Start with [AGENTS.md](AGENTS.md), explicitly read the [shared ecosystem instructions](https://github.com/ibloud/ibloud.github.io/blob/main/docs/ECOSYSTEM_INSTRUCTIONS.md), then follow local sources and existing issues/PRs. A link does not load instructions automatically. Local canon, privacy, security, licensing and release gates remain authoritative.
+
 ## Loptr Lab mission and participation
 
 Loptr Lab is a pre-seed, people-over-profit, accessibility-first venture working toward a self-sustaining model within a capitalist economy. Money sustains the work; meaningful change for people is its purpose. We accept funding only on terms that keep people and accessibility first. Our long-term vision includes universal basic income. We aim to bring change to life and leave a transparent record of what we tried, what worked, and what failed so others can carry it forward. This mission governs our projects, funding decisions, and partnerships; it is not a temporary marketing position.
@@ -25,7 +29,7 @@ This repository contains the interactive GitHub Pages blueprint and a short, ori
 
 The one-scene browser prototype and October 31 recovery fixes are merged in [PR #13](https://github.com/ibloud/ren-rhapsody/pull/13). GitHub records a successful Pages deployment of main `0235ba0094347f03594b9b8c4f0d3f984f59561b`; the current public artifact and target-device route were not independently inspected in this review.
 
-Use the existing [First Movement status section](https://ibloud.github.io/ren-rhapsody/#play-submission) as the current public status record. It separates merged source, automated browser evidence, open independent/device acceptance, and optional Quiet Beat review work at `review/quiet-beat` (`e471e6db31115020660a885aefab70c32bed1347`). Quiet Beat is not merged or verified live.
+The current browser routes are [First Movement](https://ibloud.github.io/ren-rhapsody/play/) and the optional, unscored [Quiet Beat interval](https://ibloud.github.io/ren-rhapsody/quiet-beat/). Mind’s Theater remains a design outline, not a playable second level. See the [First Movement tester handoff](play/README.md#break-this-build-2027-first-movement-tester-handoff) for independent and device acceptance.
 
 **Historical Halloween checkpoint:** October 31, 2026 remains the original tested-preview/community-playtest target. Its independent completion, physical iPad Safari/VoiceOver, and public-route gates were unmet in the [dated verification record](docs/FIRST-MOVEMENT-VERIFICATION-2026-10-31.md). The development-showcase fallback preserves that missed acceptance target; this is not a published Fortnite island. [Original scope and checkpoints](docs/HALLOWEEN-2026-FIRST-MOVEMENT.md).
 
