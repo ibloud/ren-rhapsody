@@ -37,7 +37,8 @@
             <p class="intro-tagline">Find your own rhythm.</p>
             <p class="intro-copy">Move and jump to find your first light. Use arrows and Space, or open Input options for one-pointer play.</p>
 
-            <div class="start-actions"><button id="startButton" class="primary-button" type="button">Start <span>↗</span></button><button id="introOptions" aria-haspopup="dialog" aria-controls="inputOptions" class="icon-button" type="button">Input options</button></div>
+            <div class="start-actions"><button id="startButton" class="primary-button" type="button">Start <span>↗</span></button><button id="startOnePointer" type="button" aria-describedby="one-pointer-start-note">Start with one pointer</button><button id="introOptions" aria-haspopup="dialog" aria-controls="inputOptions" class="icon-button" type="button">Input options</button></div>
+            <p id="one-pointer-start-note">Single clicks: click a direction, then Jump or Stop. Beat timing is assisted. No holding, dragging, or double-clicking.</p>
             <div class="cover-art" aria-hidden="true"><div class="moon"></div><div class="cover-ridge ridge-back"></div><div class="cover-ridge ridge-front"></div><div class="cover-player">✦</div><div class="cover-note n1">♪</div><div class="cover-note n2">♫</div></div>
 
           </div>
@@ -53,8 +54,8 @@
           </div>
         </div>
         <div id="touchControls" class="touch-controls" aria-label="Touch game controls">
-          <div class="move-controls"><button data-control="left" aria-label="Move left">←</button><button data-control="right" aria-label="Move right">→</button></div>
-          <button class="jump-control" data-control="jump" aria-label="Jump on the beat"><span>JUMP</span><i>⤒</i></button>
+          <div class="move-controls"><button data-control="left" aria-label="Move left"><span aria-hidden="true">←</span> Left</button><button data-control="right" aria-label="Move right">Right <span aria-hidden="true">→</span></button><button id="stopMovement" type="button" hidden>Stop movement</button></div>
+          <button class="jump-control" data-control="jump" aria-label="Jump"><span>JUMP</span><i>⤒</i></button>
         </div>
       </div>
       <div id="home-jump-display" class="home-jump-display" hidden>

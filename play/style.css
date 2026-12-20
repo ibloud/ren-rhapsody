@@ -57,8 +57,7 @@ canvas { display: block; width: 100%; height: clamp(350px, 48vw, 690px); touch-a
 .intro-card { min-height: 28rem; display: flex; flex-direction: column; justify-content: center; }
 .intro-card h1 { font-size: 1.6rem; margin-bottom: .5rem; }
 .intro-tagline { color: var(--pink); font-weight: 700; }
-.top-actions { padding: 1rem; order: -1; }
-.game-frame:has(#overlay:not(.hidden)) .top-actions { order: 1; }
+.top-actions { padding: 1rem; }
 .development-record { margin: 2rem 0; max-width: 65ch; }
 summary { cursor: pointer; min-height: 56px; padding: .6rem 0; color: var(--accent); }
 #firstSuccess { flex-basis: 100%; margin: 0; }
@@ -66,7 +65,7 @@ summary { cursor: pointer; min-height: 56px; padding: .6rem 0; color: var(--acce
 .intro-card h1 em { color: var(--pink); font-style: normal; }
 .start-actions > * { flex: 0 1 auto; }
 .start-actions .primary-button { width: auto; min-inline-size: min(9rem, 100%); max-width: 100%; }
-.primary-button { display: flex; min-height: 48px; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; background: var(--primary); color: var(--on-primary); border-color: var(--outline); font-weight: 700; }
+.primary-button { display: flex; min-height: 56px; align-items: center; justify-content: space-between; gap: 1rem; width: 100%; background: var(--primary); color: var(--on-primary); border-color: var(--outline); font-weight: 700; }
 .primary-button:hover { background: var(--on-surface); color: var(--on-primary); }
 .howto > span { display: flex; flex-wrap: wrap; align-items: center; gap: .4rem; }
 kbd, .touch-icon { padding: .2rem; border: 1px solid var(--outline); border-radius: .2rem; }
@@ -122,3 +121,15 @@ html:has(body.large-type) { font-size: 160%; }
 .home-jump-display { display: flex; flex-wrap: wrap; padding: .4rem .85rem; gap: .25rem 1rem; align-items: center; background: #121726; color: #f4f6ff; }
 .home-jump-display[hidden] { display: none; }
 .home-jump-display .home-lanterns, .home-jump-display p { margin-block: .35rem; }
+
+/* Generous hit areas and visible, unclipped focus for pointer and keyboard paths. */
+.start-actions { gap: .65rem; }
+.start-actions button, .top-actions button, .touch-controls button { min-block-size: 56px; max-inline-size: 100%; white-space: normal; overflow-wrap: anywhere; }
+.touch-controls button { min-block-size: 64px; }
+.touch-controls .move-controls { min-width: 0; }
+#stopMovement[hidden] { display: none; }
+#startOnePointer:focus-visible, .touch-controls button:focus-visible, .top-actions button:focus-visible { outline-offset: 3px; }
+#one-pointer-start-note { max-width: 45ch; }
+.single-pointer .touch-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)); gap: 1rem; }
+.single-pointer .move-controls { display: contents; }
+.single-pointer .touch-controls button { justify-content: center; }

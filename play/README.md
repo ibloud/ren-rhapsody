@@ -117,3 +117,24 @@ notes; Quiet Beat’s house setting changes the reference pace. Choose a fiction
 or already-known placement; neither screen calculates a chart or persists inputs.
 The optional Play It Forward story cue is a parallel exercise, not shared canon,
 a health intervention, a recording by Ren, or an audio/data connection between apps.
+
+### Break This Build 2027: one-pointer comfort test
+
+Choose **Start with one pointer** from the opening screen. It activates the
+existing click-to-move and timing assist together; ordinary Start keeps the
+separate settings. Use Right, Jump, and Stop with individual primary clicks.
+Clicking the same direction also stops it. There is no drag, hold, simultaneous
+key, or beat-accuracy requirement in this mode. Use Restart or Pause to recover.
+For keyboard use, Tab reaches the controls in screen order; Enter or Space
+clicks them, and focus stays on the control you operate. Tabbing out stops
+latched movement. Standard gameplay and assisted-run score rules are unchanged.
+
+Use this as the **Break This Build 2027** test case for a participant who already
+uses their own tongue-operated pointer (e.g. [MouthPad, primary-click
+description](https://www.augmental.tech/blog/mouthpad-performance-and-capabilities-blog-post)).
+Ask the tester to start, stop, jump, recover from a missed ledge, and reach the
+ending without holding or dragging. Record only input/device/browser,
+target acquisition, fatigue or extra clicks the tester volunteers, and the
+first barrier. Offer breaks and an exit. Ordinary mouse/keyboard and browser
+emulation do not establish physical MouthPad, VOX, iPad/Safari, or VoiceOver
+acceptance. Voice commands and a tongue-operated pointer are separate tests.

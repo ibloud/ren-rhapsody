@@ -72,8 +72,24 @@
   function clearControls(){keys.left=keys.right=keys.jump=false;if(player)player.jumpBuffer=0;document.querySelectorAll('[data-control]').forEach(b=>{b.classList.remove('pressed');b.setAttribute('aria-pressed','false');});}
   canvas.addEventListener('blur',e=>{if(!singlePointer||!e.relatedTarget?.closest('[data-control]'))clearControls();});
   function syncPointerButtons(){document.querySelectorAll('[data-control]').forEach(b=>{const active=singlePointer&&!!keys[b.dataset.control];b.classList.toggle('pressed',active);b.setAttribute('aria-pressed',String(active));});}
-  $('pointerMode').addEventListener('click',()=>{clearControls();singlePointer=!singlePointer;document.body.classList.toggle('single-pointer',singlePointer);$('pointerMode').setAttribute('aria-pressed',String(singlePointer));$('pointerMode').textContent='Click-to-move: '+(singlePointer?'on':'off');syncPointerButtons();ui.status.textContent=singlePointer?'Single-pointer mode on. Click a direction to move; click again to stop.':'Hold-to-move controls restored; movement stopped.';});
-  $('timingAssist').addEventListener('click',()=>{timingAssist=!timingAssist;$('timingAssist').setAttribute('aria-pressed',String(timingAssist));$('timingAssist').textContent='Timing assist: '+(timingAssist?'on':'off');ui.status.textContent='Timing assist '+(timingAssist?'on: jumps use the beat boost.':'off: ordinary jump timing restored.');});
+  function setPointerMode(enabled){
+    clearControls();singlePointer=enabled;document.body.classList.toggle('single-pointer',enabled);
+    $('pointerMode').setAttribute('aria-pressed',String(enabled));
+    $('pointerMode').textContent='Click-to-move: '+(enabled?'on':'off');
+    $('stopMovement').hidden=!enabled;syncPointerButtons();
+    ui.status.textContent=enabled?'Single-pointer mode on. Click a direction once, then Jump or Stop.':'Hold-to-move controls restored; movement stopped.';
+  }
+  function setTimingAssist(enabled){
+    timingAssist=enabled;$('timingAssist').setAttribute('aria-pressed',String(enabled));
+    $('timingAssist').textContent='Timing assist: '+(enabled?'on':'off');
+    ui.status.textContent='Timing assist '+(enabled?'on: jumps use the beat boost.':'off: ordinary jump timing restored.');
+  }
+  $('pointerMode').addEventListener('click',()=>setPointerMode(!singlePointer));
+  $('timingAssist').addEventListener('click',()=>setTimingAssist(!timingAssist));
+  $('stopMovement').addEventListener('click',()=>{clearControls();ui.status.textContent='Movement stopped. Choose Left, Right, or Jump.';});
+  $('touchControls').addEventListener('focusout',event=>{
+    if(singlePointer&&!$('touchControls').contains(event.relatedTarget))clearControls();
+  });
   window.addEventListener('keydown',e=>{
     if(!running||document.activeElement!==canvas)return;
     if(['ArrowLeft','ArrowRight','ArrowUp',' ','Spacebar','a','A','d','D','w','W'].includes(e.key))e.preventDefault();
@@ -95,7 +111,7 @@
     button.addEventListener('keydown',e=>{if(singlePointer)return;if(!running||![' ','Enter'].includes(e.key))return;e.preventDefault();if(e.repeat)return;button.classList.add('pressed');if(k==='jump')pressJump();else keys[k]=true;});
     button.addEventListener('keyup',e=>{if([' ','Enter'].includes(e.key))up(e);});
     button.addEventListener('blur',()=>{if(singlePointer)return;button.classList.remove('pressed');if(k==='jump')releaseJump();else keys[k]=false;});
-    button.addEventListener('click',()=>{if(!singlePointer||!running)return;canvas.focus({preventScroll:true});if(k==='jump'){pressJump();keys.jump=false;}else{const move=!keys[k];keys.left=keys.right=false;keys[k]=move;}syncPointerButtons();});
+    button.addEventListener('click',()=>{if(!singlePointer||!running)return;if(k==='jump'){pressJump();keys.jump=false;}else{const move=!keys[k];keys.left=keys.right=false;keys[k]=move;}syncPointerButtons();});
     button.addEventListener('pointerdown',down);button.addEventListener('pointerup',up);button.addEventListener('pointercancel',up);button.addEventListener('lostpointercapture',up);
   });
 
@@ -143,6 +159,12 @@
   function openOptions(){if(running)pauseRun(false);$('inputOptions').showModal();}
   $('optionsButton').addEventListener('click',openOptions);$('introOptions').addEventListener('click',openOptions);$('closeInputOptions').addEventListener('click',()=>$('inputOptions').close());
   $('restartRun').addEventListener('click',()=>{ui.overlay.classList.add('hidden');reset();running=true;initAudio();canvas.focus({preventScroll:true});});
+  $('startOnePointer').addEventListener('click',()=>{
+    setPointerMode(true);setTimingAssist(true);
+    ui.start.click();
+    ui.status.textContent='One-pointer run. Click Left or Right once, then Jump or Stop. Beat timing is assisted.';
+    document.querySelector('[data-control="right"]').focus();
+  });
   ui.start.addEventListener('click',()=>{ui.overlay.classList.add('hidden');reset();running=true;ui.status.textContent='Find the rooftops. Listen for the next pulse.';initAudio();canvas.focus?.();});
   ui.restart.addEventListener('click',()=>{reset();running=true;ui.endOverlay.classList.add('hidden');ui.status.textContent='Find the rooftops. Listen for the next pulse.';initAudio();canvas.focus({preventScroll:true});});
 
