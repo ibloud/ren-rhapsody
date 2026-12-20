@@ -105,3 +105,15 @@ Use the exact reviewed build URL and commit. Give a first-time player one task w
 After the ending, offer [Quiet Beat](../quiet-beat/) as an optional, unscored interval. Check that it opens with or without a previous run, the beat can start and stop, and the Mind’s Theater link opens the design outline rather than suggesting another playable level. Keep [The Ledger’s five-player protocol](../docs/LEDGER-PLAYTEST-PROTOCOL.md) separate.
 
 Capture build/commit, device, OS, browser, input, steps, expected and actual behavior. Ask testers to run on physical iPad Safari with VoiceOver, larger text, and touch in portrait and landscape. Record accessible control names, focus, pause and recovery announcements as observed. Do not record personal or health details. No recruiting, public test date, or device acceptance is implied by this checklist.
+
+## Optional Home signal exercise (review draft)
+
+The existing [Quiet Beat interval](../quiet-beat/#signal-practice) can show the
+three lanterns in sequence or one tap at a time. Sound is off by default for this
+exercise; the ordinary beat remains separate. First Movement’s optional
+[Home signal](./#home-signal) advances the same pitch pattern on successful jumps,
+without changing boost, recovery, scores, or controls. The sign only changes the
+notes; Quiet Beat’s house setting changes the reference pace. Choose a fictional
+or already-known placement; neither screen calculates a chart or persists inputs.
+The optional Play It Forward story cue is a parallel exercise, not shared canon,
+a health intervention, a recording by Ren, or an audio/data connection between apps.

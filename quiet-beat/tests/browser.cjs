@@ -35,7 +35,7 @@ const url = process.env.QUIET_BEAT_URL || 'http://127.0.0.1:8041/quiet-beat/';
             fits: root.scrollWidth <= innerWidth,
             font: Math.min(...labels.map(el => parseFloat(getComputedStyle(el).fontSize))),
             contrast,
-            target: Math.min(...[...document.querySelectorAll('a,button,select,.toggle')].map(el => el.getBoundingClientRect().height)),
+            target: Math.min(...[...document.querySelectorAll('a,button,select,.toggle')].filter(el => el.getClientRects().length).map(el => el.getBoundingClientRect().height)),
             startVisible: document.querySelector('#startButton').getBoundingClientRect().bottom <= innerHeight
           };
         });

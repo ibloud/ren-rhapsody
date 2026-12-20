@@ -57,8 +57,22 @@
           <button class="jump-control" data-control="jump" aria-label="Jump on the beat"><span>JUMP</span><i>⤒</i></button>
         </div>
       </div>
+      <div id="home-jump-display" class="home-jump-display" hidden>
+      <div class="home-lanterns" aria-hidden="true"><span class="home-lantern">1</span><span class="home-lantern">2</span><span class="home-lantern">3</span></div>
+      <p id="home-jump-status" role="status">Home signal off.</p>
+      </div>
       <div class="top-actions"><button id="optionsButton" aria-haspopup="dialog" aria-controls="inputOptions" class="icon-button" type="button">Input options</button><button id="restartRun" class="icon-button" type="button">Restart run</button><button id="pauseButton" class="icon-button" type="button" aria-pressed="false" disabled>PAUSE</button><button id="fontToggle" class="icon-button" type="button" aria-pressed="false" aria-label="Use larger text" title="Use larger text" onclick="this.setAttribute('aria-pressed',String(document.body.classList.toggle('large-type')));this.setAttribute('aria-label',this.getAttribute('aria-pressed')==='true'?'Use standard text':'Use larger text');this.querySelector('#fontLabel').textContent=this.getAttribute('aria-pressed')==='true'?'STANDARD TYPE':'LARGE TYPE'"><span aria-hidden="true">A+</span> <span id="fontLabel">LARGE TYPE</span></button><button id="soundToggle" class="icon-button" type="button" aria-label="Toggle sound" title="Toggle sound">♫ <span id="soundLabel">SOUND ON</span></button></div>
-      <nav class="game-help" aria-label="Game recovery"><a href="https://github.com/ibloud/ren-rhapsody/issues/new?title=First+Movement+playtest+finding&amp;body=Build+%2F+URL%3A%0ABrowser+%2F+OS%3A%0AInput+method+%28ordinary+pointer%2Fkeyboard%2C+MouthPad%2C+VOX%2C+VoiceOver%29%3A%0ASteps%3A%0AExpected%3A%0AActual%3A%0A">Report a finding</a><a href="#hands-free-2027">Test record and device limits</a></nav><footer class="game-footer"><div class="footer-left"><span class="pulse-led"></span><span id="statusText" role="status" aria-live="polite">A tiny game about timing, momentum, and making a way forward.</span></div><span class="footer-right">BEST RUN <b id="bestScore">—</b></span></footer>
+      <nav class="game-help" aria-label="Game recovery"><a href="https://github.com/ibloud/ren-rhapsody/issues/new?title=First+Movement+playtest+finding&amp;body=Build+%2F+URL%3A%0ABrowser+%2F+OS%3A%0AInput+method+%28ordinary+pointer%2Fkeyboard%2C+MouthPad%2C+VOX%2C+VoiceOver%29%3A%0ASteps%3A%0AExpected%3A%0AActual%3A%0A">Report a finding</a><a href="#hands-free-2027">Test record and device limits</a><a href="#home-signal">Home signal options</a></nav><footer class="game-footer"><div class="footer-left"><span class="pulse-led"></span><span id="statusText" role="status" aria-live="polite">A tiny game about timing, momentum, and making a way forward.</span></div><span class="footer-right">BEST RUN <b id="bestScore">—</b></span></footer>
+    </section>
+    <section class="home-signal-panel" id="home-signal" aria-labelledby="home-jump-title">
+      <h2 id="home-jump-title">Carry the Home signal</h2>
+      <p>Optional: each successful jump advances one lantern. It never changes your jump, timing assist, or score. This mode respects the game’s sound switch.</p>
+      <div class="home-signal-actions">
+        <button type="button" id="home-jump-toggle" aria-pressed="false">Home signal on jumps</button>
+        <label>Hekate sign <select id="home-jump-sign"></select></label>
+      </div>
+      <p>Use the preset or choose a sign you already know. Here you set the pace with your jumps. Choices aren’t saved or sent.</p>
+      <p><a href="#game">Back to the game area</a> · <a href="../quiet-beat/#signal-practice">Practice in Quiet Beat</a></p>
     </section>
     <details class="development-record" id="hands-free-2027"><summary>Prototype notes and test record</summary>
 <p><span class="build-tag"><span class="live-dot"></span> BROWSER PROTOTYPE · 01</span></p>
@@ -69,6 +83,7 @@
     <section class="below-grid" aria-label="Prototype notes"><article><span class="eyebrow">THE MECHANIC</span><h2>Jump on the downbeat.</h2><p>A timed jump carries farther than a rushed one. There’s no fail state—miss a ledge and you’ll find your footing again. The beat is a guide, not a test.</p></article><article><span class="eyebrow">WHAT THIS IS</span><h2>A first playable slice.</h2><p>One original scene, one music-and-movement mechanic, and a finish. It’s an experimental browser build—not a Fortnite island, not an official Ren release, and not a validated playtest.</p></article><article><span class="eyebrow">TRY IT YOUR WAY</span><h2>Keyboard or touch.</h2><p>Use the large on-screen controls on a phone or tablet. Sound is optional. The experience uses procedural canvas art and a tiny synthesized beat, with no external asset downloads.</p></article></section>
     <footer class="site-footer"><span>FAN-MADE CONCEPT · NOT AFFILIATED WITH OR ENDORSED BY REN OR EPIC GAMES</span><a href="https://www.renmakesmusic.com" target="_blank" rel="noreferrer">SUPPORT THE OFFICIAL ARTIST ↗</a></footer>
   </main>
+  <script src="../home-signal.js"></script>
   <script src="game.js"></script>
 </body>
 </html>

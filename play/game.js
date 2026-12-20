@@ -24,6 +24,29 @@
   let paused=false,pausedAt=0,singlePointer=false,timingAssist=false,timingAssistUsed=false,firstJump=false,firstSuccessRecorded=false;
   let gameStart=0,lastFrame=0,camera=0,scoreBeats=0,landings=0,frame=0,particles=[];
   let player, found, checkpoint=50, checkpointY=416, beatPhase=0, lastBeat=-1, best=0;
+  const home = window.HomeSignal, homeSign = $('home-jump-sign'), homeStatus = $('home-jump-status');
+  const homeToggle = $('home-jump-toggle'), markHome = home.marker($('home-jump-display'));
+  let homeOn = false, homeStep = 0;
+  home.fillSigns(homeSign); homeSign.value = '9';
+  function resetHome() {
+    homeStep = 0; markHome(-1);
+    homeStatus.textContent = homeOn ? 'Home signal ready. Jump to light the first lantern.' : 'Home signal off.';
+  }
+  homeToggle.addEventListener('click', () => {
+    homeOn = !homeOn;
+    homeToggle.setAttribute('aria-pressed', String(homeOn));
+    $('home-jump-display').hidden = !homeOn;
+    resetHome();
+  });
+  homeSign.addEventListener('change', resetHome);
+  function jumpSignal() {
+    if (!homeOn) return;
+    const note = home.pitches(Number(homeSign.value))[homeStep];
+    markHome(homeStep);
+    homeStatus.textContent = 'Lantern ' + (homeStep + 1) + ' of 3.';
+    if (!muted && audio?.state === 'running') tone(audio.currentTime, note, .28, 'sine', .04);
+    homeStep = (homeStep + 1) % 3;
+  }
   try{ best=Number(localStorage.getItem('ren-first-movement-best')||0); }catch(_){}
   ui.best.textContent=best?String(best).padStart(2,'0'):'—';
   function resize(){
@@ -33,7 +56,7 @@
   }
   new ResizeObserver(resize).observe(canvas);window.addEventListener('resize',resize);resize();
   function reset(){
-    clearControls();timingAssistUsed=false;firstJump=false;firstSuccessRecorded=false;$('firstSuccess').textContent='First goal: move and make a jump.';paused=false;ui.pause.disabled=false;ui.pause.textContent='PAUSE';ui.pause.setAttribute('aria-pressed','false');
+    resetHome();clearControls();timingAssistUsed=false;firstJump=false;firstSuccessRecorded=false;$('firstSuccess').textContent='First goal: move and make a jump.';paused=false;ui.pause.disabled=false;ui.pause.textContent='PAUSE';ui.pause.setAttribute('aria-pressed','false');
     player={x:62,y:414,vx:0,vy:0,w:23,h:38,grounded:true,coyote:0,jumpBuffer:0,glow:0};
     found=new Set();camera=0;checkpoint=50;checkpointY=416;scoreBeats=0;landings=0;particles=[];frame=0;won=false;
     lastBeat=-1;beatPhase=0;gameStart=performance.now();lastFrame=gameStart;
@@ -153,6 +176,7 @@
       const launchingFromGround=player.grounded||player.coyote>0;
       player.vy=sync?-708:-565;player.grounded=false;player.coyote=0;player.jumpBuffer=0;player.glow=sync?.3:0;
       if(!launchingFromGround)player.airJumped=true;
+      jumpSignal();
       if(sync){scoreBeats++;addBurst(player.x+player.w/2,player.y+player.h,'#ffd18a',4);ui.status.textContent='On the beat — a little extra lift.';}
     }
     if(firstJump&&player.x>95&&!firstSuccessRecorded){firstSuccessRecorded=true;$('firstSuccess').textContent='First success: you moved and jumped. Follow the lights, or replay when ready.';}
@@ -204,6 +228,6 @@
   function drawPlayer(t){const p=player,cx=p.x+p.w/2,by=p.y+p.h;const stretch=p.grounded?Math.sin(t*8)*1.2:Math.max(-3,Math.min(3,-p.vy*.005));ctx.save();ctx.translate(cx,by);ctx.shadowColor=p.glow?'#ffd18a':'#8ef5eb';ctx.shadowBlur=p.glow?24:12;
     ctx.fillStyle='#b7fff3';ctx.beginPath();ctx.ellipse(0,-29-stretch,8,9,0,0,Math.PI*2);ctx.fill();ctx.fillStyle='#283145';ctx.beginPath();ctx.moveTo(-9,-21);ctx.quadraticCurveTo(0,-27,9,-21);ctx.lineTo(8,-5);ctx.lineTo(4,0);ctx.lineTo(-7,0);ctx.lineTo(-10,-7);ctx.closePath();ctx.fill();ctx.strokeStyle='#a4f5e8';ctx.lineWidth=2;ctx.beginPath();ctx.moveTo(-5,-4);ctx.lineTo(-8,0);ctx.moveTo(5,-4);ctx.lineTo(8,0);ctx.stroke();ctx.fillStyle='#ffd18a';ctx.fillRect(7,-25,2,2);ctx.restore();}
   function drawFinish(t){const x=2147;ctx.save();const glow=.55+.35*Math.sin(t*3);ctx.globalAlpha=glow;ctx.shadowColor='#ff83c8';ctx.shadowBlur=34;ctx.strokeStyle='#ff83c8';ctx.lineWidth=2;ctx.beginPath();ctx.arc(x,403,43,Math.PI,Math.PI*2);ctx.stroke();ctx.shadowBlur=0;ctx.fillStyle='#ffb0d9';ctx.font='10px ui-monospace,monospace';ctx.textAlign='center';ctx.fillText('THE LAST LIGHT',x,344);ctx.fillStyle='#ffe2ba';ctx.beginPath();ctx.arc(x,403,5,0,Math.PI*2);ctx.fill();ctx.restore();}
-  function loop(timestamp){requestAnimationFrame(loop);if(!width||!height)return;let dt=Math.min(.035,(timestamp-lastFrame)/1000||0);lastFrame=timestamp;if(running){const elapsed=(timestamp-gameStart)/1000;update(dt,elapsed);draw(elapsed);}else if(player){draw(((paused?pausedAt:timestamp)-gameStart)/1000);}else{ctx.fillStyle='#111426';ctx.fillRect(0,0,width,height);}}
+  function loop(timestamp){requestAnimationFrame(loop);if(!width||!height)return;let dt=Math.max(0,Math.min(.035,(timestamp-lastFrame)/1000||0));lastFrame=timestamp;if(running){const elapsed=(timestamp-gameStart)/1000;update(dt,elapsed);draw(elapsed);}else if(player){draw(((paused?pausedAt:timestamp)-gameStart)/1000);}else{ctx.fillStyle='#111426';ctx.fillRect(0,0,width,height);}}
   reset();running=false;ui.pause.disabled=true;requestAnimationFrame(loop);
 })();

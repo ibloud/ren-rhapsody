@@ -103,3 +103,22 @@ kbd, .touch-icon { padding: .2rem; border: 1px solid var(--outline); border-radi
 .n2{right:27%;top:47px}
 
 html:has(body.large-type) { font-size: 160%; }
+
+/* Optional Home signal. Static numbered lanterns work without color or sound. */
+.home-signal-panel { min-width: 0; margin-block: 1rem; padding: clamp(.6rem,2vw,1.15rem); border: 2px solid #b6bcd0; border-radius: .75rem; background: #121726; color: #f4f6ff; }
+.home-signal-panel summary { min-block-size: 56px; cursor: pointer; font-weight: 700; align-content: center; }
+.home-signal-panel p { overflow-wrap: anywhere; }
+.home-signal-panel a { min-block-size: 56px; color: #ffe0a7; }
+.home-signal-actions { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: end; }
+.home-signal-actions > *, .home-signal-actions select { max-width: 100%; min-width: 0; overflow-wrap: anywhere; }
+.home-signal-actions label { display: grid; gap: .35rem; }
+.home-signal-actions select { min-block-size: 56px; padding: .35em; font: inherit; background: #1a2131; color: #f4f6ff; border: 2px solid #b6bcd0; border-radius: .35rem; }
+.home-lanterns { display: flex; flex-wrap: wrap; gap: .5rem; margin-block: .9rem .45rem; }
+.home-lantern { display: grid; place-items: center; inline-size: 2.3rem; min-block-size: 2.5rem; border: 2px solid #b6bcd0; border-radius: .75rem .75rem .35rem .35rem; color: #f4f6ff; background: #161c2d; font-weight: 700; }
+.home-lantern[data-lit] { background: #ffe0a7; color: #14151d; border: 4px double #14151d; outline: 2px solid #ffe0a7; }
+@media (forced-colors:active) {
+  .home-lantern[data-lit] { color: HighlightText; background: Highlight; outline: 3px solid Highlight; forced-color-adjust: none; }
+}
+.home-jump-display { display: flex; flex-wrap: wrap; padding: .4rem .85rem; gap: .25rem 1rem; align-items: center; background: #121726; color: #f4f6ff; }
+.home-jump-display[hidden] { display: none; }
+.home-jump-display .home-lanterns, .home-jump-display p { margin-block: .35rem; }
