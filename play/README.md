@@ -132,7 +132,7 @@ latched movement. Standard gameplay and assisted-run score rules are unchanged.
 Use this as the **Break This Build 2027** test case for a participant who already
 uses their own tongue-operated pointer (e.g. [MouthPad, primary-click
 description](https://www.augmental.tech/blog/mouthpad-performance-and-capabilities-blog-post)).
-Ask the tester to start, stop, jump, recover from a missed ledge, and reach the
+Use a paid tester under an agreed scope. Ask the tester to start, stop, jump, recover from a missed ledge, and reach the
 ending without holding or dragging. Record only input/device/browser,
 target acquisition, fatigue or extra clicks the tester volunteers, and the
 first barrier. Offer breaks and an exit. Ordinary mouse/keyboard and browser
