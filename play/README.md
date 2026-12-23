@@ -105,3 +105,36 @@ Use the exact reviewed build URL and commit. Give a first-time player one task w
 After the ending, offer [Quiet Beat](../quiet-beat/) as an optional, unscored interval. Check that it opens with or without a previous run, the beat can start and stop, and the Mind’s Theater link opens the design outline rather than suggesting another playable level. Keep [The Ledger’s five-player protocol](../docs/LEDGER-PLAYTEST-PROTOCOL.md) separate.
 
 Capture build/commit, device, OS, browser, input, steps, expected and actual behavior. Ask testers to run on physical iPad Safari with VoiceOver, larger text, and touch in portrait and landscape. Record accessible control names, focus, pause and recovery announcements as observed. Do not record personal or health details. No recruiting, public test date, or device acceptance is implied by this checklist.
+
+## Optional Home signal exercise (review draft)
+
+The existing [Quiet Beat interval](../quiet-beat/#signal-practice) can show the
+three lanterns in sequence or one tap at a time. Sound is off by default for this
+exercise; the ordinary beat remains separate. First Movement’s optional
+[Home signal](./#home-signal) advances the same pitch pattern on successful jumps,
+without changing boost, recovery, scores, or controls. The sign only changes the
+notes; Quiet Beat’s house setting changes the reference pace. Choose a fictional
+or already-known placement; neither screen calculates a chart or persists inputs.
+The optional Play It Forward story cue is a parallel exercise, not shared canon,
+a health intervention, a recording by Ren, or an audio/data connection between apps.
+
+### Break This Build 2027: one-pointer comfort test
+
+Choose **Start with one pointer** from the opening screen. It activates the
+existing click-to-move and timing assist together; ordinary Start keeps the
+separate settings. Use Right, Jump, and Stop with individual primary clicks.
+Clicking the same direction also stops it. There is no drag, hold, simultaneous
+key, or beat-accuracy requirement in this mode. Use Restart or Pause to recover.
+For keyboard use, Tab reaches the controls in screen order; Enter or Space
+clicks them, and focus stays on the control you operate. Tabbing out stops
+latched movement. Standard gameplay and assisted-run score rules are unchanged.
+
+Use this as the **Break This Build 2027** test case for a participant who already
+uses their own tongue-operated pointer (e.g. [MouthPad, primary-click
+description](https://www.augmental.tech/blog/mouthpad-performance-and-capabilities-blog-post)).
+Use a paid tester under an agreed scope. Ask the tester to start, stop, jump, recover from a missed ledge, and reach the
+ending without holding or dragging. Record only input/device/browser,
+target acquisition, fatigue or extra clicks the tester volunteers, and the
+first barrier. Offer breaks and an exit. Ordinary mouse/keyboard and browser
+emulation do not establish physical MouthPad, VOX, iPad/Safari, or VoiceOver
+acceptance. Voice commands and a tongue-operated pointer are separate tests.

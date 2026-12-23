@@ -75,7 +75,9 @@
     start.disabled = false; stop.disabled = true;
     setStatus(text);
   }
+  document.getElementById('signal-practice').addEventListener('home-signal-practice', () => { if (running) stopBeat('Regular beat stopped for the Home signal.'); });
   start.addEventListener('click', () => {
+    window.dispatchEvent(new Event('quiet-beat-started'));
     running = true;
     stop.disabled = false;
     stop.focus();
@@ -104,6 +106,7 @@
     setStatus((running ? runningLabel() + ' ' : '') + 'Tap received. There is no score or timing requirement.');
   });
   $('continueButton').addEventListener('click', () => {
+    document.getElementById('signal-practice').open = false;
     stopBeat('Quiet Beat complete. Mind’s Theater is a design outline, not a playable level.');
     document.querySelector('.concept-link').focus();
   });

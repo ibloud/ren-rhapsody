@@ -18,10 +18,20 @@
     <p id="pulse-note">Off by default. Your device’s reduced-motion setting takes precedence.</p>
     <label class="tempo-label" for="tempo">Tempo <select id="tempo"><option value="48">48 BPM</option><option value="60" selected>60 BPM</option><option value="72">72 BPM</option></select></label>
   </fieldset>
+  <details id="signal-practice" class="home-signal-panel">
+    <summary>Practice the Home signal (optional)</summary>
+    <p>Watch three lanterns, then tap through the phrase at your own pace. Sound and timing are optional. Use the preset or choose a fictional or already-known Hekate placement. It sets the notes and pauses, not your score. Choices aren’t saved or sent.</p>
+    <div class="home-signal-actions"><label>Hekate sign <select id="practice-sign"></select></label><label>Hekate house <select id="practice-house"></select></label></div>
+    <label class="toggle"><input id="practice-sound" type="checkbox"><span>Sound for the Home signal</span></label>
+    <div class="home-lanterns" aria-hidden="true"><span class="home-lantern">1</span><span class="home-lantern">2</span><span class="home-lantern">3</span></div>
+    <p id="practice-status" role="status">Signal off.</p>
+    <div class="home-signal-actions"><button id="practice-play" type="button">Play three lanterns</button><button id="practice-tap" type="button">Tap next lantern</button><button id="practice-stop" type="button">Stop signal</button></div>
+    <p><a href="../play/#home-signal">Try the phrase on your jumps in First Movement</a></p>
+  </details>
   <p class="fragment-count"><strong id="fragmentCount">Independent session</strong><span id="fragmentDetail">No previous run is required.</span></p>
   <button id="continueButton" class="continue-button" type="button">Finish Quiet Beat</button>
   <a class="concept-link" href="../journey.html#mind-theater">Read the Mind’s Theater design outline</a>
   <p class="dev-note">Mind’s Theater is planned, not playable yet.</p>
 </div>
 <div class="scene" aria-hidden="true"><img class="polyfork-art polyfork-building" src="https://polyfork.dev/files/brick-tenement-7d2014/renders/hero.png" alt="" loading="lazy"><img class="polyfork-art polyfork-taxi" src="https://polyfork.dev/files/city-taxi-eefa91/renders/hero.png" alt="" loading="lazy"><div class="moon"></div><div class="city city-back"></div><div class="city city-front"></div><div class="landing"><span class="beat-ring"></span><span class="threshold-line"></span><span class="threshold-label">MIND’S THEATER</span></div><div id="lights" class="lights"></div></div>
-</section><footer class="site-footer"><span>Fan-made concept · Original synthesized tones · Scene art: Polyfork</span><a href="../">RETURN TO PROJECT ↗</a></footer></main><script src="game.js"></script></body></html>
+</section><footer class="site-footer"><span>Fan-made concept · Original synthesized tones · Scene art: Polyfork</span><a href="../">RETURN TO PROJECT ↗</a></footer></main><script src="../home-signal.js"></script><script src="game.js"></script></body></html>
