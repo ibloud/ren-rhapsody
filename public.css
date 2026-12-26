@@ -2,3 +2,16 @@
 
 /* Island route: one shared public stylesheet, readable at phone and tablet widths. */
 .island-main{max-width:1040px;margin:auto;padding:clamp(1rem,5vw,3rem);min-width:0}.island-main h1{font:400 clamp(2.4rem,6vw,4.8rem)/1.08 var(--serif);margin:.4em 0}.island-main h2{font-size:clamp(1.7rem,4vw,2.7rem);margin:.2rem 0 1rem}.island-main h3{font-size:1.45rem;margin:.2rem 0 .6rem}.island-main h4{font-size:1.15rem;margin:.2rem 0}.island-main section{padding:2rem 0;border-top:1px solid var(--line);scroll-margin-top:6rem}.island-main p{color:var(--muted)}.island-districts,.island-stations{display:grid;gap:1rem;padding-inline-start:1.5rem}.island-districts>li,.island-stations>li,.island-windows>article{background:var(--surface);border:1px solid var(--line);border-radius:.7rem;padding:1rem;min-width:0;overflow-wrap:anywhere}.island-districts>li::marker,.island-stations>li::marker{color:var(--cyan);font-weight:700}.island-links{display:flex;flex-wrap:wrap;gap:.4rem 1rem}.island-main a:not(.button){display:inline-block;padding:.35rem 0;line-height:1.5;min-height:44px}.island-fork,.island-windows{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}.island-fork>article{border-left:3px solid var(--magenta);padding:.5rem 1rem;min-width:0}.island-main a:focus-visible{outline:3px solid var(--amber);outline-offset:4px}.island-main .status-pill{white-space:normal}@media(max-width:640px){.island-fork,.island-windows{grid-template-columns:minmax(0,1fr)}.island-main section{scroll-margin-top:8rem}}@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+
+/* Related rhythm-learning routes: existing project palette and native links. */
+.rhythm-routes{font-size:1.25rem;line-height:1.7;overflow-wrap:anywhere;text-align:left}
+.rhythm-routes h2{font-size:clamp(1.7rem,4vw,2.25rem);line-height:1.2;margin:0 0 1rem}
+.rhythm-routes h3{font-size:1.5rem;line-height:1.3;margin:1.5rem 0 .8rem}
+.rhythm-route-list{list-style:none;margin:1.25rem 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:1rem}
+.rhythm-route-list li{min-width:0;padding:1rem;margin:0;border:1px solid;border-radius:.5rem}
+.rhythm-routes p,.rhythm-route-list p{font-size:inherit;line-height:inherit;max-width:65ch;margin:.5em 0 1em}
+.rhythm-routes a{display:inline-block;min-block-size:48px;align-content:center;text-decoration:underline;text-underline-offset:.2em;max-width:100%;white-space:normal}
+.rhythm-routes a:focus-visible{outline:3px solid currentColor;outline-offset:3px}
+@media(max-width:750px){.rhythm-route-list{grid-template-columns:minmax(0,1fr)}}
+body.large-text .rhythm-routes{font-size:1.5rem}
+.rhythm-route-list li{background:var(--surface);border-color:var(--line)}
