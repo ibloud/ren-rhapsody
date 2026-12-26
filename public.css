@@ -15,3 +15,9 @@
 @media(max-width:750px){.rhythm-route-list{grid-template-columns:minmax(0,1fr)}}
 body.large-text .rhythm-routes{font-size:1.5rem}
 .rhythm-route-list li{background:var(--surface);border-color:var(--line)}
+
+/* The journey has a longer navigation list; switch to the existing menu before labels crowd. */
+@media (max-width: 1120px) {
+  .island-page .desktop-nav { display: none; }
+  .island-page .menu-button { display: block; }
+}
