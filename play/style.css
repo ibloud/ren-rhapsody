@@ -133,3 +133,26 @@ html:has(body.large-type) { font-size: 160%; }
 .single-pointer .touch-controls { display: grid; grid-template-columns: repeat(auto-fit,minmax(min(100%,7.5rem),1fr)); gap: 1rem; }
 .single-pointer .move-controls { display: contents; }
 .single-pointer .touch-controls button { justify-content: center; }
+
+/* Discover other learning routes before committing to a game. Keep Start primary. */
+.start-actions .learning-hub-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  font: inherit;
+  font-weight: 700;
+  color: var(--on-surface);
+  background: var(--surface-container);
+  border: 2px solid var(--outline);
+  border-radius: .4rem;
+  padding: .6rem .8rem;
+  min-block-size: 56px;
+  min-inline-size: 0;
+  max-inline-size: 100%;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-underline-offset: .2em;
+}
+.start-actions .learning-hub-link:hover { background: var(--state-hover); }

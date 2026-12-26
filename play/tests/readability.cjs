@@ -14,7 +14,14 @@ if(state==='selected')await p.locator('#pointerMode').click();
 if(state==='hud'){await p.keyboard.press('Escape');assert.equal(await p.evaluate(()=>document.activeElement.id),'introOptions');await p.locator('#startButton').click();}
 if(state==='completion'){await p.locator('[data-control=right]').click();await p.locator('#endOverlay').waitFor({state:'visible',timeout:30000});}
 if(state==='record')await p.locator('.development-record summary').click();
-if(state==='menu'&&mode==='default'){const start=await p.locator('#startButton').boundingBox();assert(start.y+start.height<=900,JSON.stringify({width,start}));}
+if(state==='menu'&&mode==='default'){
+  const start=await p.locator('#startButton').boundingBox();
+  const route=p.locator('#overlay .learning-hub-link');
+  assert.equal(await route.getAttribute('href'),'../journey.html#rhythm-learning');
+  const explore=await route.boundingBox();
+  assert(start.y+start.height<=900&&explore.y+explore.height<=900,JSON.stringify({width,start,explore}));
+  assert(explore.width>=48&&explore.height>=48,JSON.stringify({width,explore}));
+}
 const audit=await p.evaluate(()=>{
 const rgb=s=>(s.match(/[\d.]+/g)||[]).map(Number);const lum=c=>c.slice(0,3).map(v=>v/255).map(v=>v<=.04045?v/12.92:((v+.055)/1.055)**2.4).reduce((a,v,i)=>a+v*[.2126,.7152,.0722][i],0);const contrast=(a,b)=>{a=lum(a);b=lum(b);return(Math.max(a,b)+.05)/(Math.min(a,b)+.05)};
 const nodes=[],targets=[];const walk=document.createTreeWalker(document.body,NodeFilter.SHOW_TEXT);let n;

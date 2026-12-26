@@ -19,9 +19,11 @@ An interactive web blueprint and UEFN (Unreal Editor for Fortnite) map concept i
 
 This repository contains the interactive GitHub Pages blueprint and a short, original browser-game prototype for the first music-and-movement mechanic.
 
-🌐 **Live Site:** [The Ren Rhapsody](https://ibloud.github.io/ren-rhapsody/)
+🌐 **Direct play entry:** [The Ren Rhapsody](https://ceo.loptrlab.com/ren-rhapsody/) opens First Movement. You can start immediately or choose **Explore all rhythm experiences** before starting.
 
-🎮 **Playable Browser Slice:** [First Movement](https://ibloud.github.io/ren-rhapsody/play/)
+🎮 **Playable Browser Slice:** [First Movement](https://ceo.loptrlab.com/ren-rhapsody/play/)
+
+🧭 **Share the learning route:** [Rhythm learning journey](https://ceo.loptrlab.com/ren-rhapsody/journey.html#rhythm-learning) connects First Movement, Tap Tap Revenge, Tarantula/Johnson and Kujo Beatdown, with pointers to licensed or original practice resources. The direct-play entry remains unchanged.
 
 ---
 
