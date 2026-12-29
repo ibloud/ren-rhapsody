@@ -38,7 +38,7 @@
       try {
         audio.volume=.65; audio.currentTime=offset;
         await audio.play();
-        if(generation!==token){audio.pause();return;}
+        if(generation!==token)return;
       } catch (_) {
         if(generation!==token)return;
         audio.pause();sound.checked=false;tell('Audio unavailable; continuing in silent mode.');
@@ -74,7 +74,7 @@
     if(mode==='timed'&&sound.checked) {
       try {audio.currentTime=offset+elapsed;await audio.play();}
       catch(_){sound.checked=false;}
-      if(generation!==token){audio.pause();return;}
+      if(generation!==token)return;
     }
     begin=performance.now();running=true;pause.textContent='Pause';controls();tap.focus();tell('Practice resumed.');
     if(mode==='timed')frame();
