@@ -81,3 +81,8 @@ legend { font-weight: bold; }
 @media (forced-colors:active) {
   .home-lantern[data-lit] { color: HighlightText; background: Highlight; outline: 3px solid Highlight; forced-color-adjust: none; }
 }
+/* Original composition audition and optional rhythm exercise. */
+#rhythm-lab { min-width:0; }
+.rhythm-cue { min-block-size:3.6rem; margin-block:1rem .5rem; padding:.7rem; border:2px solid var(--focus); background:var(--raised); color:var(--ink); font-weight:700; display:grid; align-content:center; }
+#rhythm-tap { flex:1 1 8rem; }
+#full-audio { width:100%; max-width:100%; }
